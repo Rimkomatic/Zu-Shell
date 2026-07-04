@@ -1,0 +1,49 @@
+# Builtin template catalog for custom-theme.
+#
+# Every template needs two tables sharing the same <id>:
+#
+#   [catalog.<id>]    Metadata shown by --list-templates (name, category).
+#   [templates.<id>]  The matugen-style render instructions consumed by
+#                      TemplateEngine::processConfigFile(): input_path,
+#                      output_path, and optionally pre_hook/post_hook,
+#                      input_path_modes, output_path_dynamic, etc. (see
+#                      src/theme/template_engine.cpp: parseTemplateEntry).
+#
+# input_path is resolved relative to THIS file's directory (templates/), so
+# a bare filename is correct.
+#
+# output_path may use ~, $XDG_CONFIG_HOME, $XDG_DATA_HOME, $XDG_STATE_HOME,
+# and $XDG_CACHE_HOME; unset XDG vars fall back to their spec default under
+# $HOME.
+
+[catalog.css-variables]
+name = "CSS Variables"
+category = "Web"
+
+[catalog.kitty]
+name = "Kitty Terminal"
+category = "Terminal"
+
+[catalog.shell-env]
+name = "Shell Environment Variables"
+category = "Scripting"
+
+[templates.css-variables]
+input_path = "css-variables.mustache"
+output_path = "$XDG_CONFIG_HOME/custom-theme/colors.css"
+
+[templates.kitty]
+input_path = "kitty.mustache"
+output_path = "$XDG_CONFIG_HOME/kitty/theme.conf"
+
+[templates.shell-env]
+input_path = "shell-env.mustache"
+output_path = "$XDG_CACHE_HOME/custom-theme/colors.sh"
+
+[catalog.ghostty]
+name = "Ghostty Terminal"
+category = "Terminal"
+
+[templates.ghostty]
+input_path = "ghostty.mustache"
+output_path = "$XDG_CONFIG_HOME/ghostty/themes/custom-theme"
